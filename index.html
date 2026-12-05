@@ -32,45 +32,25 @@
   .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
   button { font: inherit; }
 
-  /* ---------- Header ---------- */
+  /* ---------- Header: full-width studio photo banner ---------- */
   header.hero {
     position: relative; overflow: hidden; border-bottom: 1px solid var(--line);
-    background:
-      radial-gradient(900px 380px at 18% 30%, rgba(242,165,22,0.16), transparent 60%),
-      linear-gradient(180deg, #13161a 0%, #0e1013 100%);
+    height: clamp(200px, 24vw, 340px);
+    background: #0e1013;
   }
-  header.hero::before {
-    content: ""; position: absolute; inset: 0;
-    background-image:
-      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
-    background-size: 40px 40px;
-    mask-image: linear-gradient(180deg, #000 30%, transparent 100%);
-  }
-  /* Studio photo on the right; its left edge melts into the dark side where the title sits. */
-  .hero-photo {
-    position: absolute; top: 0; right: 0; bottom: 0;
-    width: min(68%, 920px);
-    background: url("assets/header.jpg") 50% 38% / cover no-repeat;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.55) 18%, #000 42%);
-            mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.55) 18%, #000 42%);
-  }
+  .hero-photo { position: absolute; inset: 0; background: url("assets/header.jpg") 50% 28% / cover no-repeat; }
   .hero-shade {
     position: absolute; inset: 0; pointer-events: none;
-    background:
-      radial-gradient(420px 260px at 69% 42%, rgba(242,165,22,0.10), transparent 70%),
-      linear-gradient(180deg, rgba(14,16,19,0.15) 0%, rgba(14,16,19,0) 45%, rgba(14,16,19,0.85) 100%);
+    background: linear-gradient(180deg, rgba(14,16,19,0) 55%, rgba(14,16,19,0.75) 100%);
   }
-  .hero-inner { position: relative; z-index: 1; display: flex; align-items: center; gap: 32px; min-height: 300px; padding: 40px 24px 36px; }
-  .brand h1 { text-shadow: 0 2px 18px rgba(0,0,0,0.55); }
-  .emblem { flex: 0 0 auto; width: 140px; height: 140px; }
-  .brand h1 { margin: 0; font: 700 64px/0.95 Oswald, Impact, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; }
-  .brand h1 span { color: var(--accent); }
-  .brand .tag {
-    display: inline-block; margin-top: 18px; padding: 4px 10px;
-    border: 1px solid var(--accent); color: var(--accent);
+  .hero-inner { position: relative; z-index: 1; height: 100%; display: flex; align-items: flex-end; padding-bottom: 22px; }
+  .tag {
+    display: inline-block; padding: 5px 12px;
+    border: 1px solid var(--accent); border-radius: 4px; color: var(--accent);
+    background: rgba(14,16,19,0.72); backdrop-filter: blur(4px);
     font: 500 12px/1.4 Oswald, sans-serif; letter-spacing: 0.14em; text-transform: uppercase;
   }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   .live-dot { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--bad); vertical-align: 1px; animation: pulse 1.6s infinite; }
   @keyframes pulse { 50% { opacity: 0.25; } }
 
@@ -243,16 +223,6 @@
   footer { padding: 40px 0 120px; color: var(--muted); font-size: 13px; }
 
   @media (max-width: 860px) {
-    .hero-inner { flex-direction: row; gap: 18px; min-height: 220px; }
-    .hero-photo { width: 100%; -webkit-mask-image: none; mask-image: none; opacity: 0.45; }
-  }
-  @media (max-width: 560px) {
-    .hero-inner { gap: 14px; min-height: 180px; padding: 28px 16px; }
-    .emblem { width: 68px; height: 68px; }
-    .brand h1 { font-size: 30px; }
-    .brand .tag { margin-top: 10px; }
-    .emblem { width: 90px; height: 90px; }
-    .brand h1 { font-size: 40px; }
     .help { grid-template-columns: 1fr; }
     .row2 { grid-template-columns: 1fr; }
   }
@@ -261,44 +231,11 @@
 <body>
 
 <header class="hero">
-  <div class="hero-photo" role="img" aria-label="Микрофон в студии"></div>
+  <div class="hero-photo" role="img" aria-label="Микрофон в студии подкаста"></div>
   <div class="hero-shade"></div>
   <div class="wrap hero-inner">
-    <!-- Emblem: microphone inside a tactical sight -->
-    <svg class="emblem" viewBox="0 0 160 160" role="img" aria-label="Эмблема Arena Podcast: микрофон в прицеле">
-      <defs>
-        <linearGradient id="micBody" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#3a414b"/>
-          <stop offset="1" stop-color="#1b1f25"/>
-        </linearGradient>
-      </defs>
-      <polygon points="80,6 144,43 144,117 80,154 16,117 16,43" fill="#14171b" stroke="#f2a516" stroke-width="3"/>
-      <polygon points="80,18 133,49 133,111 80,142 27,111 27,49" fill="none" stroke="#2a313a" stroke-width="1.5"/>
-      <g stroke="#f2a516" stroke-width="3" stroke-linecap="square">
-        <line x1="80" y1="24" x2="80" y2="36"/>
-        <line x1="80" y1="124" x2="80" y2="136"/>
-        <line x1="32" y1="80" x2="44" y2="80"/>
-        <line x1="116" y1="80" x2="128" y2="80"/>
-      </g>
-      <circle cx="80" cy="80" r="40" fill="none" stroke="#f2a516" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4 5"/>
-      <rect x="66" y="42" width="28" height="46" rx="14" fill="url(#micBody)" stroke="#e8eaed" stroke-width="2.5"/>
-      <g stroke="#9aa3ad" stroke-width="1.5">
-        <line x1="70" y1="52" x2="90" y2="52"/>
-        <line x1="69" y1="58" x2="91" y2="58"/>
-        <line x1="69" y1="64" x2="91" y2="64"/>
-        <line x1="69" y1="70" x2="91" y2="70"/>
-        <line x1="70" y1="76" x2="90" y2="76"/>
-      </g>
-      <rect x="66" y="66" width="28" height="4" fill="#f2a516"/>
-      <path d="M58 74 v4 a22 22 0 0 0 44 0 v-4" fill="none" stroke="#e8eaed" stroke-width="3" stroke-linecap="round"/>
-      <line x1="80" y1="100" x2="80" y2="114" stroke="#e8eaed" stroke-width="3"/>
-      <line x1="68" y1="116" x2="92" y2="116" stroke="#e8eaed" stroke-width="3" stroke-linecap="round"/>
-    </svg>
-
-    <div class="brand">
-      <h1>Arena <span>Podcast</span></h1>
-      <span class="tag"><span class="live-dot"></span>Доска проекта</span>
-    </div>
+    <h1 class="sr-only">Arena Podcast — доска проекта</h1>
+    <span class="tag"><span class="live-dot"></span>Доска проекта</span>
   </div>
 </header>
 
