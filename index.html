@@ -16,192 +16,223 @@
     --text: #e8eaed;
     --muted: #9aa3ad;
     --accent: #f2a516;
-    --accent-dim: rgba(242, 165, 22, 0.14);
     --ok: #4caf7a;
+    --bad: #e5484d;
   }
   * { box-sizing: border-box; }
+  html, body { margin: 0; }
   body {
-    margin: 0;
+    position: relative;
     background: var(--bg);
     color: var(--text);
     font: 15px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
   }
   a { color: var(--accent); }
   .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  button { font: inherit; }
 
   /* ---------- Header ---------- */
   header.hero {
-    position: relative;
-    overflow: hidden;
-    border-bottom: 1px solid var(--line);
+    position: relative; overflow: hidden; border-bottom: 1px solid var(--line);
     background:
       radial-gradient(900px 380px at 18% 30%, rgba(242,165,22,0.16), transparent 60%),
       linear-gradient(180deg, #13161a 0%, #0e1013 100%);
   }
   header.hero::before {
-    content: "";
-    position: absolute; inset: 0;
+    content: ""; position: absolute; inset: 0;
     background-image:
       linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
       linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
     background-size: 40px 40px;
     mask-image: linear-gradient(180deg, #000 30%, transparent 100%);
   }
-  .hazard {
-    height: 6px;
-    background: repeating-linear-gradient(135deg, var(--accent) 0 14px, #111 14px 28px);
-  }
-  .hero-inner {
-    position: relative;
-    display: flex; align-items: center; gap: 32px;
-    padding: 44px 0 40px;
-  }
-  .emblem { flex: 0 0 auto; width: 150px; height: 150px; }
-  .brand h1 {
-    margin: 0;
-    font: 700 64px/0.95 Oswald, Impact, sans-serif;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
+  .hazard { height: 6px; background: repeating-linear-gradient(135deg, var(--accent) 0 14px, #111 14px 28px); }
+  .hero-inner { position: relative; display: flex; align-items: center; gap: 32px; padding: 40px 0 36px; }
+  .emblem { flex: 0 0 auto; width: 140px; height: 140px; }
+  .brand h1 { margin: 0; font: 700 64px/0.95 Oswald, Impact, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; }
   .brand h1 span { color: var(--accent); }
-  .brand .sub {
-    margin: 12px 0 0;
-    color: var(--muted);
-    font-size: 17px;
-  }
   .brand .tag {
-    display: inline-block;
-    margin-top: 16px;
-    padding: 4px 10px;
-    border: 1px solid var(--accent);
-    color: var(--accent);
-    font: 500 12px/1.4 Oswald, sans-serif;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    display: inline-block; margin-top: 18px; padding: 4px 10px;
+    border: 1px solid var(--accent); color: var(--accent);
+    font: 500 12px/1.4 Oswald, sans-serif; letter-spacing: 0.14em; text-transform: uppercase;
   }
-  .live-dot {
-    display: inline-block; width: 8px; height: 8px; margin-right: 8px;
-    border-radius: 50%; background: #e5484d; vertical-align: 1px;
-    animation: pulse 1.6s infinite;
-  }
+  .live-dot { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--bad); vertical-align: 1px; animation: pulse 1.6s infinite; }
   @keyframes pulse { 50% { opacity: 0.25; } }
 
   /* ---------- Toolbar ---------- */
-  .toolbar {
-    display: flex; flex-wrap: wrap; gap: 10px;
-    padding: 20px 0 0;
-  }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 20px 0 0; }
+  .toolbar .spacer { flex: 1; }
   .btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 9px 14px;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: var(--panel);
-    color: var(--text);
-    font: 500 14px/1 Inter, sans-serif;
-    text-decoration: none;
-    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px;
+    border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--text);
+    font: 500 14px/1 Inter, sans-serif; text-decoration: none; cursor: pointer; white-space: nowrap;
   }
   .btn:hover { border-color: var(--accent); }
+  .btn:disabled { opacity: 0.5; cursor: default; }
   .btn.primary { background: var(--accent); border-color: var(--accent); color: #111; }
   .btn.primary:hover { filter: brightness(1.08); }
+  .btn.on { border-color: var(--accent); color: var(--accent); }
+  .btn.danger { color: var(--bad); }
+  .btn.danger:hover { border-color: var(--bad); }
+  .btn.danger.armed { background: var(--bad); border-color: var(--bad); color: #fff; }
+  .btn.small { padding: 6px 10px; font-size: 13px; }
+  .user-chip { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; }
+  .user-chip img { width: 26px; height: 26px; border-radius: 50%; }
+  .user-chip b { color: var(--text); font-weight: 600; }
+  .badge { padding: 2px 8px; border-radius: 99px; font-size: 12px; background: var(--panel-2); border: 1px solid var(--line); }
+  .badge.ok { color: var(--ok); border-color: rgba(76,175,122,0.4); }
+  .badge.ro { color: var(--muted); }
+  .sync { color: var(--muted); font-size: 13px; }
+  .sync.saving { color: var(--accent); }
+  .sync.bad { color: var(--bad); }
 
   /* ---------- Sections ---------- */
-  section { padding: 36px 0 8px; }
-  h2 {
-    margin: 0 0 16px;
-    font: 700 26px/1.2 Oswald, sans-serif;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-  }
-  h2::before {
-    content: ""; display: inline-block;
-    width: 10px; height: 22px; margin-right: 12px;
-    background: var(--accent); vertical-align: -3px;
-  }
-  .summary {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 24px 28px;
-  }
+  section { padding: 34px 0 8px; }
+  h2 { margin: 0; font: 700 26px/1.2 Oswald, sans-serif; letter-spacing: 0.03em; text-transform: uppercase; }
+  h2::before { content: ""; display: inline-block; width: 10px; height: 22px; margin-right: 12px; background: var(--accent); vertical-align: -3px; }
+  .sec-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .summary { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 24px 28px; }
   .summary h1 { font: 700 24px/1.25 Oswald, sans-serif; margin: 0 0 4px; }
-  .summary h2 { font-size: 20px; margin-top: 24px; }
+  .summary h2 { font-size: 20px; margin: 24px 0 8px; }
   .summary h2::before { height: 16px; width: 6px; }
+  .summary h3 { font: 600 17px/1.3 Inter, sans-serif; }
   .summary ul { padding-left: 20px; }
   .summary li { margin: 8px 0; }
   .summary strong { color: var(--accent); font-weight: 600; }
-  .summary p:first-of-type { color: var(--muted); }
-  .edit-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
-  .edit-row h2 { margin: 0; }
+  .summary p.lead-muted { color: var(--muted); margin-top: 0; }
+  .summary textarea {
+    width: 100%; min-height: 340px; padding: 12px 14px; resize: vertical;
+    border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text);
+    font: 14px/1.6 ui-monospace, Consolas, monospace;
+  }
+  .summary textarea:focus { outline: none; border-color: var(--accent); }
+  .summary .md-hint { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
+  .summary .actions { display: flex; gap: 10px; margin-top: 12px; }
 
   /* ---------- Kanban ---------- */
-  .board {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(220px, 1fr));
-    gap: 16px;
-    overflow-x: auto;
-    padding-bottom: 8px;
-  }
+  .board { display: grid; gap: 16px; overflow-x: auto; padding-bottom: 8px; align-items: start; }
   .col {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 14px;
-    min-height: 220px;
+    display: flex; flex-direction: column;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px; min-height: 260px;
   }
-  .col-head {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 12px;
-    font: 500 15px/1 Oswald, sans-serif;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+  .col.drop { border-color: var(--accent); background: #1a1d22; }
+  .col-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; min-height: 26px; }
+  .col-title { font: 500 15px/1.2 Oswald, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; word-break: break-word; }
+  .board.editable .col-title { cursor: text; }
+  .col-title-input {
+    width: 100%; padding: 4px 8px; border: 1px solid var(--accent); border-radius: 6px; background: var(--bg); color: var(--text);
+    font: 500 15px/1.2 Oswald, sans-serif; letter-spacing: 0.06em; text-transform: uppercase;
   }
-  .col-head .count {
-    min-width: 24px; padding: 3px 7px; border-radius: 99px;
-    background: var(--panel-2); color: var(--muted);
-    font: 500 12px/1 Inter, sans-serif; text-align: center;
-  }
-  .col[data-col="готово"] .col-head { color: var(--ok); }
-  .col[data-col="в работе"] .col-head { color: var(--accent); }
+  .col-tools { display: flex; align-items: center; gap: 6px; }
+  .count { min-width: 24px; padding: 3px 7px; border-radius: 99px; background: var(--panel-2); color: var(--muted); font: 500 12px/1 Inter, sans-serif; text-align: center; }
+  .icon-btn { width: 24px; height: 24px; padding: 0; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; line-height: 1; }
+  .icon-btn:hover { border-color: var(--bad); color: var(--bad); }
+  .col[data-col="done"] .col-title { color: var(--ok); }
+  .col[data-col="doing"] .col-title { color: var(--accent); }
+  .cards { flex: 1; min-height: 40px; }
   .card {
-    display: block;
-    background: var(--panel-2);
-    border: 1px solid var(--line);
-    border-left: 3px solid var(--line);
-    border-radius: 8px;
-    padding: 10px 12px;
-    margin-bottom: 10px;
-    color: var(--text);
-    text-decoration: none;
+    position: relative;
+    background: var(--panel-2); border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 8px;
+    padding: 10px 12px; margin-bottom: 10px; cursor: pointer; user-select: none;
   }
-  .card:hover { border-color: var(--accent); }
-  .col[data-col="в работе"] .card { border-left-color: var(--accent); }
-  .col[data-col="готово"] .card { border-left-color: var(--ok); opacity: 0.8; }
+  .card:hover { border-top-color: var(--accent); border-right-color: var(--accent); border-bottom-color: var(--accent); }
+  .board.editable .card { cursor: grab; }
+  .card.dragging { opacity: 0.35; }
+  .col[data-col="done"] .card .t { text-decoration: line-through; text-decoration-color: rgba(232,234,237,0.35); }
   .card .t { font-weight: 600; line-height: 1.35; }
-  .card .m { margin-top: 6px; display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
-  .card img { width: 20px; height: 20px; border-radius: 50%; }
+  .card .d { margin-top: 4px; color: var(--muted); font-size: 13px; line-height: 1.45; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; white-space: pre-line; }
+  .card .m { margin-top: 8px; display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+  .card .m:empty { display: none; }
+  .card .m img { width: 20px; height: 20px; border-radius: 50%; }
+  .drop-line { height: 3px; margin: -2px 0 8px; border-radius: 2px; background: var(--accent); }
+  .add-card {
+    width: 100%; margin-top: 4px; padding: 8px; border: 1px dashed var(--line); border-radius: 8px;
+    background: transparent; color: var(--muted); font: 500 13px/1 Inter, sans-serif; cursor: pointer;
+  }
+  .add-card:hover { border-color: var(--accent); color: var(--accent); }
+  .add-col {
+    min-height: 120px; border: 1px dashed var(--line); border-radius: 12px; background: transparent;
+    color: var(--muted); font: 500 14px/1.3 Inter, sans-serif; cursor: pointer;
+  }
+  .add-col:hover { border-color: var(--accent); color: var(--accent); }
   .empty { color: var(--muted); font-size: 13px; padding: 8px 2px; }
   .note { color: var(--muted); font-size: 13px; margin-top: 12px; }
 
   /* ---------- Help ---------- */
-  .help {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
-  }
-  .help div {
-    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px;
-  }
+  .help { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .help div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
   .help b { display: block; margin-bottom: 6px; font: 500 16px/1.2 Oswald, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); }
   .help p { margin: 0; color: var(--muted); font-size: 14px; }
 
-  footer { padding: 40px 0 32px; color: var(--muted); font-size: 13px; }
+  /* ---------- Ink (drawing layer over the whole page) ---------- */
+  #ink { position: absolute; top: 0; left: 0; z-index: 30; pointer-events: none; overflow: visible; }
+  body.hide-ink #ink { display: none; }
+  body.drawing #ink { pointer-events: auto; cursor: crosshair; touch-action: none; }
+  body.drawing.tool-eraser #ink { cursor: cell; }
+  body.drawing { user-select: none; }
+  #eraser-ring { pointer-events: none; }
+  .draw-panel {
+    position: fixed; left: 50%; bottom: 20px; z-index: 40; transform: translateX(-50%);
+    display: none; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
+    max-width: calc(100vw - 24px);
+    padding: 10px 12px; border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 12px;
+    background: rgba(22,26,31,0.97); box-shadow: 0 12px 40px rgba(0,0,0,0.55);
+  }
+  body.drawing .draw-panel { display: flex; }
+  .draw-panel .sep { width: 1px; height: 26px; background: var(--line); margin: 0 4px; }
+  .tool { padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); color: var(--text); cursor: pointer; font-size: 13px; }
+  .tool.active { border-color: var(--accent); color: var(--accent); background: rgba(242,165,22,0.12); }
+  .swatch { width: 24px; height: 24px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; }
+  .swatch.active { border-color: #fff; box-shadow: 0 0 0 2px var(--bg); }
+
+  /* ---------- Modal ---------- */
+  .overlay { position: fixed; inset: 0; z-index: 50; display: none; align-items: flex-start; justify-content: center; padding: 7vh 16px 16px; background: rgba(5,6,8,0.72); overflow-y: auto; }
+  .overlay.open { display: flex; }
+  .modal { width: 100%; max-width: 560px; background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 12px; padding: 22px 24px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+  .modal h3 { margin: 0 0 16px; font: 700 22px/1.2 Oswald, sans-serif; letter-spacing: 0.03em; text-transform: uppercase; }
+  .field { margin-bottom: 14px; }
+  .field > label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 13px; }
+  .field input[type=text], .field input[type=password], .field textarea, .field select {
+    width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--bg); color: var(--text); font: 15px/1.5 Inter, sans-serif;
+  }
+  .field textarea { min-height: 140px; resize: vertical; }
+  .field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--accent); }
+  .field :disabled { opacity: 0.8; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .colors { display: flex; gap: 8px; flex-wrap: wrap; }
+  .colors .swatch { width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--line); }
+  .colors .swatch.none { background: transparent; position: relative; }
+  .colors .swatch.none::after { content: ""; position: absolute; left: 3px; right: 3px; top: 50%; height: 2px; background: var(--muted); transform: rotate(-45deg); }
+  .colors .swatch.active { border-color: #fff; }
+  .check { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; }
+  .modal-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  .modal-actions .spacer { flex: 1; }
+  .modal .hint { color: var(--muted); font-size: 13px; line-height: 1.55; }
+  .modal .hint ol { padding-left: 18px; margin: 8px 0; }
+  .modal .err { color: var(--bad); font-size: 14px; min-height: 20px; margin-top: 8px; }
+  .people { list-style: none; margin: 0 0 16px; padding: 0; }
+  .people li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .people img { width: 28px; height: 28px; border-radius: 50%; }
+  .people .who { flex: 1; }
+  .people .role { color: var(--muted); font-size: 13px; }
+  .invite-row { display: flex; gap: 10px; }
+  .invite-row input { flex: 1; }
+
+  /* ---------- Toast ---------- */
+  .toast { position: fixed; left: 50%; top: 20px; z-index: 60; transform: translateX(-50%) translateY(-20px); opacity: 0; pointer-events: none; padding: 10px 16px; border-radius: 8px; background: var(--panel-2); border: 1px solid var(--line); color: var(--text); font-size: 14px; transition: all .2s; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast.bad { border-color: var(--bad); }
+
+  footer { padding: 40px 0 120px; color: var(--muted); font-size: 13px; }
 
   @media (max-width: 860px) {
-    .hero-inner { flex-direction: column; align-items: flex-start; gap: 18px; }
-    .emblem { width: 110px; height: 110px; }
-    .brand h1 { font-size: 46px; }
-    .board { grid-template-columns: repeat(4, 260px); }
+    .hero-inner { flex-direction: row; gap: 18px; }
+    .emblem { width: 90px; height: 90px; }
+    .brand h1 { font-size: 40px; }
     .help { grid-template-columns: 1fr; }
+    .row2 { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -218,10 +249,8 @@
           <stop offset="1" stop-color="#1b1f25"/>
         </linearGradient>
       </defs>
-      <!-- hexagon frame -->
       <polygon points="80,6 144,43 144,117 80,154 16,117 16,43" fill="#14171b" stroke="#f2a516" stroke-width="3"/>
       <polygon points="80,18 133,49 133,111 80,142 27,111 27,49" fill="none" stroke="#2a313a" stroke-width="1.5"/>
-      <!-- sight ticks -->
       <g stroke="#f2a516" stroke-width="3" stroke-linecap="square">
         <line x1="80" y1="24" x2="80" y2="36"/>
         <line x1="80" y1="124" x2="80" y2="136"/>
@@ -229,7 +258,6 @@
         <line x1="116" y1="80" x2="128" y2="80"/>
       </g>
       <circle cx="80" cy="80" r="40" fill="none" stroke="#f2a516" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4 5"/>
-      <!-- microphone -->
       <rect x="66" y="42" width="28" height="46" rx="14" fill="url(#micBody)" stroke="#e8eaed" stroke-width="2.5"/>
       <g stroke="#9aa3ad" stroke-width="1.5">
         <line x1="70" y1="52" x2="90" y2="52"/>
@@ -246,7 +274,6 @@
 
     <div class="brand">
       <h1>Arena <span>Podcast</span></h1>
-      <p class="sub">Видеоподкаст об Arena Breakout: Infinite: игроки, стримеры, разработчики и всё вокруг игры</p>
       <span class="tag"><span class="live-dot"></span>Доска проекта</span>
     </div>
   </div>
@@ -254,42 +281,43 @@
 
 <main class="wrap">
   <div class="toolbar">
-    <a class="btn primary" id="btn-add-card" href="#">＋ Добавить карточку</a>
-    <a class="btn" id="btn-edit-summary" href="#">✎ Редактировать сводку</a>
-    <a class="btn" id="btn-invite" href="#">👤 Добавить участника</a>
-    <a class="btn" id="btn-repo" href="#">Репозиторий на GitHub</a>
+    <button class="btn primary" id="btn-add-card" type="button">＋ Добавить карточку</button>
+    <button class="btn" id="btn-draw" type="button">✏️ Рисовать</button>
+    <button class="btn" id="btn-ink-visible" type="button">👁 Скрыть рисунки</button>
+    <button class="btn" id="btn-people" type="button">👤 Участники</button>
+    <span class="spacer"></span>
+    <span class="sync" id="sync"></span>
+    <span id="auth-box"></span>
   </div>
 
   <section>
-    <div class="edit-row">
+    <div class="sec-head">
       <h2>Сводка проекта</h2>
+      <button class="btn small" id="btn-edit-summary" type="button" hidden>✎ Изменить сводку</button>
     </div>
     <div class="summary" id="summary">Загрузка…</div>
   </section>
 
   <section>
-    <div class="edit-row">
-      <h2>Канбан</h2>
-      <button class="btn" id="btn-refresh" type="button">↻ Обновить</button>
-    </div>
+    <div class="sec-head"><h2>Канбан</h2></div>
     <div class="board" id="board"></div>
     <p class="note" id="board-note"></p>
   </section>
 
   <section>
-    <h2>Как работать с доской</h2>
+    <h2 style="margin-bottom:16px">Как работать с доской</h2>
     <div class="help">
       <div>
-        <b>Карточки</b>
-        <p>«Добавить карточку» открывает форму на GitHub. Чтобы перенести карточку в другую колонку, откройте её и поменяйте метку справа (Labels). Когда задача выполнена, закройте карточку (Close issue): она переедет в «Готово».</p>
+        <b>Вход</b>
+        <p>Смотреть доску может любой. Чтобы менять её, нажмите «Войти для редактирования» и вставьте свой токен GitHub (инструкция в окне входа). Вход нужен один раз на каждом устройстве.</p>
       </div>
       <div>
-        <b>Сводка</b>
-        <p>«Редактировать сводку» открывает файл README.md в редакторе GitHub. Внесите правки и нажмите «Commit changes». Сайт обновится примерно через минуту.</p>
+        <b>Карточки и колонки</b>
+        <p>Перетаскивайте карточки мышью между колонками и внутри колонки. Нажмите на карточку, чтобы изменить или удалить её. Двойной щелчок по названию колонки переименовывает её. Сводку меняет кнопка «Изменить сводку».</p>
       </div>
       <div>
-        <b>Участники</b>
-        <p>Добавить участника может только владелец репозитория: «Добавить участника» → «Add people» → логин на GitHub. Участник примет приглашение из письма и сможет редактировать сводку и карточки.</p>
+        <b>Рисование</b>
+        <p>«Рисовать» включает ручку, маркер и ластик поверх всей страницы. Ластик стирает часть линии, «Отменить» убирает последнее действие, «Стереть всё» очищает рисунки. «Скрыть рисунки» прячет их только у вас.</p>
       </div>
     </div>
   </section>
@@ -299,87 +327,1027 @@
   Arena Podcast — независимый проект сообщества. Arena Breakout: Infinite — игра MoreFun Studios, издатель Level Infinite.
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+<!-- Drawing layer: covers the whole page -->
+<svg id="ink" xmlns="http://www.w3.org/2000/svg">
+  <g id="ink-g"></g>
+  <circle id="eraser-ring" r="14" fill="none" stroke="#e8eaed" stroke-dasharray="3 3" visibility="hidden"/>
+</svg>
+
+<div class="draw-panel" id="draw-panel">
+  <button class="tool active" data-tool="pen" type="button">✏️ Ручка</button>
+  <button class="tool" data-tool="marker" type="button">🖍 Маркер</button>
+  <button class="tool" data-tool="eraser" type="button">🧽 Ластик</button>
+  <span class="sep"></span>
+  <span id="ink-colors" style="display:flex;gap:6px"></span>
+  <span class="sep"></span>
+  <button class="tool" id="ink-undo" type="button">↶ Отменить</button>
+  <button class="tool" id="ink-clear" type="button">🗑 Стереть всё</button>
+  <span class="sep"></span>
+  <button class="btn primary small" id="ink-done" type="button">✓ Готово</button>
+</div>
+
+<!-- Card editor -->
+<div class="overlay" id="card-overlay" role="dialog" aria-modal="true" aria-labelledby="card-title-h">
+  <form class="modal" id="card-form" autocomplete="off">
+    <h3 id="card-title-h">Карточка</h3>
+    <div class="field">
+      <label for="f-title">Название</label>
+      <input type="text" id="f-title" maxlength="200">
+    </div>
+    <div class="field">
+      <label for="f-body">Описание</label>
+      <textarea id="f-body" placeholder="Что нужно сделать, срок, ссылки…"></textarea>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="f-col">Колонка</label>
+        <select id="f-col"></select>
+      </div>
+      <div class="field">
+        <label for="f-assignee">Исполнитель</label>
+        <select id="f-assignee"></select>
+      </div>
+    </div>
+    <div class="field">
+      <label>Цвет метки</label>
+      <div class="colors" id="f-colors"></div>
+    </div>
+    <div class="err" id="card-err"></div>
+    <div class="modal-actions">
+      <button class="btn primary" type="submit" id="card-save">Сохранить</button>
+      <button class="btn" type="button" id="card-cancel">Закрыть</button>
+      <span class="spacer"></span>
+      <button class="btn danger" type="button" id="card-delete">Удалить</button>
+    </div>
+  </form>
+</div>
+
+<!-- People -->
+<div class="overlay" id="people-overlay" role="dialog" aria-modal="true" aria-labelledby="people-h">
+  <form class="modal" id="people-form" autocomplete="off">
+    <h3 id="people-h">Участники</h3>
+    <div id="people-body" class="hint"></div>
+    <div id="invite-box" hidden>
+      <div class="field" style="margin-top:8px">
+        <label for="f-invite">Пригласить по логину GitHub</label>
+        <div class="invite-row">
+          <input type="text" id="f-invite" placeholder="например, partner-login" spellcheck="false">
+          <button class="btn primary" type="submit" id="invite-submit">Пригласить</button>
+        </div>
+      </div>
+      <p class="hint">Участник получит письмо от GitHub, примет приглашение и после входа на этой странице сможет её редактировать.</p>
+    </div>
+    <div class="err" id="people-err"></div>
+    <div class="modal-actions">
+      <span class="spacer"></span>
+      <button class="btn" type="button" id="people-close">Закрыть</button>
+    </div>
+  </form>
+</div>
+
+<!-- Login -->
+<div class="overlay" id="login-overlay" role="dialog" aria-modal="true" aria-labelledby="login-h">
+  <form class="modal" id="login-form" autocomplete="off">
+    <h3 id="login-h">Вход для редактирования</h3>
+    <div class="hint">
+      Страница сохраняет изменения в репозиторий GitHub, поэтому нужен ваш личный токен GitHub:
+      <ol>
+        <li>Откройте <a id="token-link" href="#" target="_blank" rel="noopener">создание токена на GitHub</a> (войдите в свой аккаунт).</li>
+        <li>Право <b>public_repo</b> уже будет отмечено. Выберите срок действия (например, 90 дней) и нажмите «Generate token».</li>
+        <li>Скопируйте токен (начинается с <code>ghp_</code>) и вставьте ниже.</li>
+      </ol>
+      Токен хранится только в этом браузере и отправляется только на api.github.com. Редактировать можно, если владелец добавил ваш аккаунт в участники.
+    </div>
+    <div class="field" style="margin-top:14px">
+      <label for="f-token">Токен GitHub</label>
+      <input type="password" id="f-token" spellcheck="false">
+    </div>
+    <label class="check"><input type="checkbox" id="f-remember" checked> Запомнить на этом устройстве</label>
+    <div class="err" id="login-err"></div>
+    <div class="modal-actions">
+      <button class="btn primary" type="submit" id="login-submit">Войти</button>
+      <button class="btn" type="button" id="login-cancel">Отмена</button>
+    </div>
+  </form>
+</div>
+
+<div class="toast" id="toast"></div>
+
 <script>
+  // ======================================================================
+  // Settings
+  // ======================================================================
   const OWNER = 'edgars-mekss';
   const REPO = 'arena-podcast';
-  const GH = `https://github.com/${OWNER}/${REPO}`;
+  const BRANCH = 'board-data';          // the board lives here, so saves do not rebuild the site
+  const FILE = 'board.json';
+  const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
+  const TOKEN_KEY = 'arenaPodcastBoard.token';
+  const INK_COLORS = ['#f2a516', '#e5484d', '#4caf7a', '#3b82f6', '#e8eaed'];
+  const CARD_COLORS = ['', '#f2a516', '#e5484d', '#4caf7a', '#3b82f6', '#a855f7'];
+  const PEN = { w: 3, o: 1 }, MARKER = { w: 16, o: 0.35 }, ERASER_R = 14;
 
-  // Columns: an open card goes to the column whose label it carries (no label -> first column);
-  // a closed card always goes to "Готово".
-  const COLUMNS = [
-    { key: 'идея', title: 'Идеи' },
-    { key: 'подготовка', title: 'Подготовка' },
-    { key: 'в работе', title: 'В работе' },
-    { key: 'готово', title: 'Готово' },
-  ];
+  // ======================================================================
+  // State
+  // ======================================================================
+  const $ = id => document.getElementById(id);
+  let token = localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY) || '';
+  let me = null, canWrite = false, isAdmin = false, people = [];
+  let remote = null;          // { data, sha } — last version confirmed by GitHub
+  let state = null;           // what the page shows: remote + pending ops
+  let pending = [];           // ops not yet saved
+  let saving = false, flushTimer = null, lastError = '';
+  let editingCardId = null, newCardCol = null, cardColor = '';
+  let drag = null;            // { id } while a card is dragged
+  let inlineEditing = false, summaryEditing = false;
 
-  document.getElementById('btn-add-card').href = `${GH}/issues/new?template=card.yml`;
-  document.getElementById('btn-edit-summary').href = `${GH}/edit/main/README.md`;
-  document.getElementById('btn-invite').href = `${GH}/settings/access`;
-  document.getElementById('btn-repo').href = GH;
-  for (const a of document.querySelectorAll('.toolbar a')) { a.target = '_blank'; a.rel = 'noopener'; }
-
-  async function loadSummary() {
-    const box = document.getElementById('summary');
-    try {
-      const res = await fetch(`https://raw.githubusercontent.com/${OWNER}/${REPO}/main/README.md?t=${Date.now()}`);
-      if (!res.ok) throw new Error(res.status);
-      const md = await res.text();
-      box.innerHTML = DOMPurify.sanitize(marked.parse(md));
-    } catch (e) {
-      box.textContent = 'Не удалось загрузить сводку. Обновите страницу чуть позже.';
-    }
-  }
-
+  // ======================================================================
+  // Helpers
+  // ======================================================================
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const clone = o => JSON.parse(JSON.stringify(o));
   function esc(s) {
-    const d = document.createElement('div');
-    d.textContent = s;
-    return d.innerHTML;
+    return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  function toast(msg, bad) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.className = 'toast show' + (bad ? ' bad' : '');
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => { t.className = 'toast'; }, 3400);
+  }
+  function b64encode(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(bin);
+  }
+  function b64decode(b64) {
+    const bin = atob(b64.replace(/\s/g, ''));
+    return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
+  }
+  async function gh(path, opts = {}) {
+    const headers = { Accept: opts.raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json' };
+    if (token) headers.Authorization = `Bearer ${token}`;
+    if (opts.body) headers['Content-Type'] = 'application/json';
+    const res = await fetch(path.startsWith('https://') ? path : API + path, {
+      method: opts.method || 'GET', headers, cache: 'no-store',
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+    });
+    if (!res.ok) {
+      const err = new Error(`GitHub ответил ${res.status}`);
+      err.status = res.status;
+      throw err;
+    }
+    if (res.status === 204) return null;
+    return opts.raw ? res.text() : res.json();
+  }
+  function explain(e) {
+    if (e.status === 401) return 'Токен недействителен или истёк. Войдите заново.';
+    if (e.status === 403 || e.status === 404) return 'Нет прав на изменение. Попросите владельца добавить вас в участники.';
+    return 'Не удалось сохранить: ' + (e.message || 'ошибка сети');
+  }
+  const avatar = login => `https://github.com/${encodeURIComponent(login)}.png?size=60`;
+
+  // ======================================================================
+  // Storage: board.json in the board-data branch
+  // ======================================================================
+  function normalize(d) {
+    d = d && typeof d === 'object' ? d : {};
+    d.summary = typeof d.summary === 'string' ? d.summary : '';
+    d.columns = Array.isArray(d.columns) ? d.columns.filter(c => c && c.id) : [];
+    if (!d.columns.length) d.columns = [{ id: 'ideas', title: 'Идеи' }];
+    d.cards = Array.isArray(d.cards) ? d.cards.filter(c => c && c.id) : [];
+    d.strokes = Array.isArray(d.strokes) ? d.strokes.filter(s => s && s.id && Array.isArray(s.p)) : [];
+    return d;
+  }
+  async function fetchRemote() {
+    const meta = await gh(`/contents/${FILE}?ref=${BRANCH}`);
+    const text = meta.content ? b64decode(meta.content) : await gh(`/contents/${FILE}?ref=${BRANCH}`, { raw: true });
+    return { data: normalize(JSON.parse(text)), sha: meta.sha };
+  }
+  async function writeRemote(data, sha, message) {
+    const res = await gh(`/contents/${FILE}`, {
+      method: 'PUT',
+      body: { message, branch: BRANCH, sha, content: b64encode(JSON.stringify(data)) },
+    });
+    return res.content.sha;
   }
 
-  async function loadBoard() {
-    const board = document.getElementById('board');
-    const note = document.getElementById('board-note');
-    board.innerHTML = '';
-    note.textContent = '';
-    const buckets = Object.fromEntries(COLUMNS.map(c => [c.key, []]));
+  // Every change is an op that can be re-applied to a newer version of the board,
+  // so edits by two people at the same time merge instead of overwriting each other.
+  function mutate(op, delay = 400) {
+    if (!canWrite) { toast('Войдите, чтобы редактировать', true); return; }
+    op.apply(state);
+    pending.push(op);
+    renderAll();
+    scheduleFlush(delay);
+  }
+  function scheduleFlush(delay) {
+    clearTimeout(flushTimer);
+    flushTimer = setTimeout(flush, delay);
+    setSync();
+  }
+  async function flush() {
+    if (saving || !pending.length) return;
+    if (ink.active) { scheduleFlush(800); return; }   // never save in the middle of a stroke
+    saving = true;
+    setSync();
+    const ops = pending.splice(0);
+    let attempt = 0;
     try {
-      const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/issues?state=all&per_page=100&sort=updated`);
-      if (!res.ok) throw new Error(res.status);
-      const issues = (await res.json()).filter(i => !i.pull_request);
-      for (const i of issues) {
-        const labels = i.labels.map(l => (l.name || '').toLowerCase());
-        let col = 'идея';
-        if (i.state === 'closed') col = 'готово';
-        else for (const c of COLUMNS) if (labels.includes(c.key)) col = c.key;
-        buckets[col].push(i);
+      for (;;) {
+        const base = clone(remote.data);
+        ops.forEach(o => o.apply(base));
+        const msg = ops.length === 1 ? ops[0].msg : `${ops[0].msg} (+${ops.length - 1})`;
+        try {
+          const sha = await writeRemote(base, remote.sha, `Доска: ${msg} — ${me ? me.login : ''}`);
+          remote = { data: base, sha };
+          lastError = '';
+          break;
+        } catch (e) {
+          if ((e.status === 409 || e.status === 422) && attempt < 5) {   // someone saved first: take theirs, replay ours
+            attempt++;
+            remote = await fetchRemote();
+            continue;
+          }
+          throw e;
+        }
       }
     } catch (e) {
-      note.textContent = 'Не удалось загрузить карточки (GitHub ограничивает число запросов). Попробуйте через несколько минут.';
+      lastError = explain(e);
+      toast(lastError, true);
     }
-    for (const c of COLUMNS) {
-      const items = buckets[c.key];
-      const cards = items.map(i => `
-        <a class="card" href="${i.html_url}" target="_blank" rel="noopener">
-          <div class="t">${esc(i.title)}</div>
-          <div class="m">
-            ${i.assignee ? `<img src="${i.assignee.avatar_url}" alt="">${esc(i.assignee.login)}` : '<span>без исполнителя</span>'}
-            ${i.comments ? `· 💬 ${i.comments}` : ''}
-          </div>
-        </a>`).join('');
-      board.insertAdjacentHTML('beforeend', `
-        <div class="col" data-col="${c.key}">
-          <div class="col-head">${c.title}<span class="count">${items.length}</span></div>
-          ${cards || '<div class="empty">Пусто</div>'}
-        </div>`);
+    state = clone(remote.data);
+    pending.forEach(o => o.apply(state));
+    if (ink.erase) ops.strokes([...ink.erase.removeIds], [...ink.erase.added.values()], []).apply(state);   // eraser still held down
+    saving = false;
+    renderAll();
+    setSync();
+    if (pending.length) scheduleFlush(300);
+  }
+  function setSync() {
+    const s = $('sync');
+    if (!canWrite) { s.textContent = ''; return; }
+    if (saving) { s.className = 'sync saving'; s.textContent = 'Сохраняю…'; }
+    else if (pending.length) { s.className = 'sync saving'; s.textContent = 'Есть изменения…'; }
+    else if (lastError) { s.className = 'sync bad'; s.textContent = '⚠ Не сохранено'; }
+    else { s.className = 'sync'; s.textContent = '✓ Сохранено'; }
+  }
+  async function poll() {
+    if (!remote || saving || pending.length || drag || ink.active || inlineEditing || summaryEditing || document.hidden) return;
+    if (document.querySelector('.overlay.open')) return;
+    try {
+      const fresh = await fetchRemote();
+      if (fresh.sha !== remote.sha && !pending.length && !saving) {
+        remote = fresh;
+        state = clone(fresh.data);
+        renderAll();
+      }
+    } catch (e) { /* try again next time */ }
+  }
+  window.addEventListener('beforeunload', e => { if (pending.length || saving) { e.preventDefault(); e.returnValue = ''; } });
+
+  // ======================================================================
+  // Ops
+  // ======================================================================
+  const now = () => new Date().toISOString();
+  function insertCard(s, card, col, index) {
+    card.col = col;
+    const idxs = s.cards.map((c, k) => (c.col === col ? k : -1)).filter(k => k >= 0);
+    const at = index < idxs.length ? idxs[index] : (idxs.length ? idxs[idxs.length - 1] + 1 : s.cards.length);
+    s.cards.splice(at, 0, card);
+  }
+  const ops = {
+    addCard: (card, col, index) => ({
+      msg: `новая карточка «${card.title}»`,
+      apply(s) {
+        if (s.cards.some(c => c.id === card.id)) return;
+        insertCard(s, clone(card), s.columns.some(c => c.id === col) ? col : s.columns[0].id, index);
+      },
+    }),
+    updateCard: (id, fields) => ({
+      msg: `изменена карточка «${fields.title || ''}»`,
+      apply(s) { const c = s.cards.find(x => x.id === id); if (c) Object.assign(c, clone(fields), { updated: now() }); },
+    }),
+    moveCard: (id, col, index) => ({
+      msg: 'карточка перемещена',
+      apply(s) {
+        const i = s.cards.findIndex(c => c.id === id);
+        if (i < 0 || !s.columns.some(c => c.id === col)) return;
+        const [card] = s.cards.splice(i, 1);
+        card.updated = now();
+        insertCard(s, card, col, index);
+      },
+    }),
+    deleteCard: id => ({
+      msg: 'карточка удалена',
+      apply(s) { s.cards = s.cards.filter(c => c.id !== id); },
+    }),
+    setSummary: text => ({ msg: 'обновлена сводка', apply(s) { s.summary = text; } }),
+    addColumn: col => ({ msg: `новая колонка «${col.title}»`, apply(s) { if (!s.columns.some(c => c.id === col.id)) s.columns.push(clone(col)); } }),
+    renameColumn: (id, title) => ({ msg: `колонка «${title}»`, apply(s) { const c = s.columns.find(x => x.id === id); if (c) c.title = title; } }),
+    deleteColumn: id => ({
+      msg: 'колонка удалена',
+      apply(s) {
+        if (s.columns.length < 2) return;
+        s.columns = s.columns.filter(c => c.id !== id);
+        for (const c of s.cards) if (c.col === id) c.col = s.columns[0].id;   // nothing is lost if someone added a card meanwhile
+      },
+    }),
+    // Drawing: one op type covers adding, erasing and clearing. Undo = the same op reversed.
+    strokes: (removeIds, add, originals, msg) => ({
+      msg, removeIds, add, originals,
+      apply(s) {
+        const rm = new Set(removeIds);
+        s.strokes = s.strokes.filter(x => !rm.has(x.id));
+        const have = new Set(s.strokes.map(x => x.id));
+        for (const st of add) if (!have.has(st.id)) s.strokes.push(clone(st));
+      },
+    }),
+  };
+
+  // ======================================================================
+  // Summary (small safe Markdown subset)
+  // ======================================================================
+  function inline(s) {
+    s = esc(s);
+    s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/(^|[^*])\*(?!\s)(.+?)\*/g, '$1<em>$2</em>');
+    s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+    s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    return s;
+  }
+  function renderMarkdown(md) {
+    const out = [];
+    let list = null, para = [];
+    const flushPara = () => { if (para.length) { out.push(`<p>${inline(para.join(' '))}</p>`); para = []; } };
+    const flushList = () => { if (list) { out.push(`<ul>${list.map(li => `<li>${inline(li)}</li>`).join('')}</ul>`); list = null; } };
+    for (const raw of md.replace(/\r/g, '').split('\n')) {
+      const line = raw.trim();
+      let m;
+      if (!line) { flushPara(); flushList(); continue; }
+      if ((m = line.match(/^(#{1,3})\s+(.*)$/))) { flushPara(); flushList(); out.push(`<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`); continue; }
+      if ((m = line.match(/^[-*•]\s+(.*)$/))) { flushPara(); (list ||= []).push(m[1]); continue; }
+      if (list) { list[list.length - 1] += ' ' + line; continue; }
+      para.push(line);
     }
+    flushPara(); flushList();
+    return out.join('\n');
+  }
+  function renderSummary() {
+    $('btn-edit-summary').hidden = !canWrite || summaryEditing;
+    if (summaryEditing) return;
+    const box = $('summary');
+    box.innerHTML = state.summary.trim() ? renderMarkdown(state.summary) : '<p class="lead-muted">Сводка пока пустая.</p>';
+    const first = box.querySelector('h1 + p');
+    if (first) first.classList.add('lead-muted');
+  }
+  function editSummary() {
+    summaryEditing = true;
+    $('btn-edit-summary').hidden = true;
+    const box = $('summary');
+    box.innerHTML = `
+      <textarea id="summary-text" spellcheck="true"></textarea>
+      <p class="md-hint"># Заголовок · ## Подзаголовок · - пункт списка · **жирный** · [текст](https://ссылка)</p>
+      <div class="actions">
+        <button class="btn primary" id="summary-save" type="button">Сохранить</button>
+        <button class="btn" id="summary-cancel" type="button">Отмена</button>
+      </div>`;
+    $('summary-text').value = state.summary;
+    $('summary-text').focus();
+    $('summary-save').addEventListener('click', () => {
+      const text = $('summary-text').value;
+      summaryEditing = false;
+      mutate(ops.setSummary(text));
+    });
+    $('summary-cancel').addEventListener('click', () => { summaryEditing = false; renderAll(); });
   }
 
-  document.getElementById('btn-refresh').addEventListener('click', loadBoard);
-  loadSummary();
-  loadBoard();
+  // ======================================================================
+  // Board
+  // ======================================================================
+  function cardHtml(c) {
+    const color = CARD_COLORS.includes(c.color) ? c.color : '';
+    const body = (c.body || '').trim();
+    return `
+      <div class="card" data-id="${esc(c.id)}" ${color ? `style="border-left-color:${color}"` : ''}>
+        <div class="t">${esc(c.title)}</div>
+        ${body ? `<div class="d">${esc(body)}</div>` : ''}
+        <div class="m">${c.assignee ? `<img src="${esc(avatar(c.assignee))}" alt="">${esc(c.assignee)}` : ''}</div>
+      </div>`;
+  }
+  function renderBoard() {
+    const board = $('board');
+    board.classList.toggle('editable', canWrite);
+    board.style.gridTemplateColumns = `repeat(${state.columns.length}, minmax(230px, 1fr))` + (canWrite ? ' 150px' : '');
+    board.innerHTML = '';
+    for (const col of state.columns) {
+      const cards = state.cards.filter(c => c.col === col.id);
+      const el = document.createElement('div');
+      el.className = 'col';
+      el.dataset.col = col.id;
+      el.innerHTML = `
+        <div class="col-head">
+          <span class="col-title" ${canWrite ? 'title="Дважды щёлкните, чтобы переименовать"' : ''}>${esc(col.title)}</span>
+          <span class="col-tools">
+            <span class="count">${cards.length}</span>
+            ${canWrite && state.columns.length > 1 ? '<button class="icon-btn col-del" type="button" title="Удалить колонку">×</button>' : ''}
+          </span>
+        </div>
+        <div class="cards">${cards.map(cardHtml).join('') || '<div class="empty">Пусто</div>'}</div>
+        ${canWrite ? '<button class="add-card" type="button">＋ Добавить</button>' : ''}`;
+      board.appendChild(el);
+      wireColumn(el, col);
+    }
+    if (canWrite) {
+      const add = document.createElement('button');
+      add.className = 'add-col';
+      add.type = 'button';
+      add.textContent = '＋ Колонка';
+      add.addEventListener('click', () => {
+        const col = { id: uid(), title: 'Новая колонка' };
+        mutate(ops.addColumn(col));
+        const el = document.querySelector(`.col[data-col="${col.id}"] .col-title`);
+        if (el) startRename(el, col.id);
+      });
+      board.appendChild(add);
+    }
+    for (const el of board.querySelectorAll('.card')) wireCard(el);
+  }
+  function wireColumn(el, col) {
+    const title = el.querySelector('.col-title');
+    if (canWrite) {
+      title.addEventListener('dblclick', () => startRename(title, col.id));
+      el.querySelector('.add-card').addEventListener('click', () => openCard(null, col.id));
+      const del = el.querySelector('.col-del');
+      if (del) del.addEventListener('click', () => {
+        const n = state.cards.filter(c => c.col === col.id).length;
+        if (n && !del.classList.contains('armed')) {
+          del.classList.add('armed');
+          del.textContent = '?';
+          del.title = `В колонке ${n} карт. Нажмите ещё раз: колонка удалится, карточки переедут в «${state.columns.find(c => c.id !== col.id).title}»`;
+          toast(`Нажмите × ещё раз, чтобы удалить колонку. Карточки (${n}) переедут в первую колонку.`);
+          return;
+        }
+        mutate(ops.deleteColumn(col.id));
+      });
+    }
+    const cardsBox = el.querySelector('.cards');
+    el.addEventListener('dragover', e => {
+      if (!drag) return;
+      e.preventDefault();
+      el.classList.add('drop');
+      const index = dropIndex(cardsBox, e.clientY);
+      showDropLine(cardsBox, index);
+    });
+    el.addEventListener('dragleave', e => {
+      if (!el.contains(e.relatedTarget)) { el.classList.remove('drop'); removeDropLine(); }
+    });
+    el.addEventListener('drop', e => {
+      e.preventDefault();
+      if (!drag) return;
+      const index = dropIndex(cardsBox, e.clientY);
+      const id = drag.id;
+      drag = null;
+      removeDropLine();
+      const before = state.cards.filter(c => c.col === col.id).map(c => c.id);
+      const card = state.cards.find(c => c.id === id);
+      if (card && card.col === col.id && before.indexOf(id) === index) { renderBoard(); return; }
+      mutate(ops.moveCard(id, col.id, index));
+    });
+  }
+  // Index among the column's cards, not counting the card being dragged.
+  function dropIndex(box, y) {
+    const cards = [...box.querySelectorAll('.card')].filter(c => !drag || c.dataset.id !== drag.id);
+    let i = 0;
+    for (const c of cards) {
+      const r = c.getBoundingClientRect();
+      if (y > r.top + r.height / 2) i++;
+    }
+    return i;
+  }
+  function showDropLine(box, index) {
+    removeDropLine();
+    const cards = [...box.querySelectorAll('.card')].filter(c => !drag || c.dataset.id !== drag.id);
+    const line = document.createElement('div');
+    line.className = 'drop-line';
+    line.id = 'drop-line';
+    if (index < cards.length) box.insertBefore(line, cards[index]);
+    else box.appendChild(line);
+  }
+  function removeDropLine() {
+    const l = $('drop-line');
+    if (l) l.remove();
+    for (const c of document.querySelectorAll('.col.drop')) c.classList.remove('drop');
+  }
+  function wireCard(el) {
+    const id = el.dataset.id;
+    el.addEventListener('click', () => openCard(id));
+    if (!canWrite) return;
+    el.draggable = true;
+    el.addEventListener('dragstart', e => {
+      drag = { id };
+      el.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', id);
+    });
+    el.addEventListener('dragend', () => { el.classList.remove('dragging'); drag = null; removeDropLine(); });
+  }
+  function startRename(titleEl, colId) {
+    if (!canWrite) return;
+    inlineEditing = true;
+    const col = state.columns.find(c => c.id === colId);
+    const input = document.createElement('input');
+    input.className = 'col-title-input';
+    input.value = col ? col.title : '';
+    input.maxLength = 60;
+    titleEl.replaceWith(input);
+    input.focus();
+    input.select();
+    let done = false;
+    const finish = save => {
+      if (done) return;
+      done = true;
+      inlineEditing = false;
+      const v = input.value.trim();
+      if (save && v && col && v !== col.title) mutate(ops.renameColumn(colId, v));
+      else renderAll();
+    };
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') finish(true);
+      if (e.key === 'Escape') finish(false);
+    });
+    input.addEventListener('blur', () => finish(true));
+  }
+
+  // ======================================================================
+  // Card dialog
+  // ======================================================================
+  function openCard(id, colForNew) {
+    const card = id ? state.cards.find(c => c.id === id) : null;
+    if (id && !card) return;
+    editingCardId = id;
+    newCardCol = colForNew || null;
+    const ro = !canWrite;
+    $('card-title-h').textContent = card ? (ro ? 'Карточка' : 'Изменить карточку') : 'Новая карточка';
+    $('f-title').value = card ? card.title : '';
+    $('f-body').value = card ? (card.body || '') : '';
+    $('f-col').innerHTML = state.columns.map(c => `<option value="${esc(c.id)}">${esc(c.title)}</option>`).join('');
+    $('f-col').value = card ? card.col : (colForNew || state.columns[0].id);
+    const who = card && card.assignee ? card.assignee : '';
+    const names = [...new Set([...people.map(p => p.login), who].filter(Boolean))];
+    $('f-assignee').innerHTML = '<option value="">— никто —</option>' + names.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+    $('f-assignee').value = who;
+    cardColor = card && CARD_COLORS.includes(card.color) ? card.color : '';
+    renderCardColors(ro);
+    for (const f of ['f-title', 'f-body', 'f-col', 'f-assignee']) $(f).disabled = ro;
+    $('card-save').hidden = ro;
+    $('card-delete').hidden = ro || !card;
+    $('card-cancel').textContent = ro ? 'Закрыть' : 'Отмена';
+    resetDelete();
+    $('card-err').textContent = ro ? 'Чтобы менять карточки, войдите для редактирования.' : '';
+    openOverlay('card-overlay');
+    if (!ro) setTimeout(() => $('f-title').focus(), 30);
+  }
+  function renderCardColors(ro) {
+    $('f-colors').innerHTML = CARD_COLORS.map(c =>
+      `<button type="button" class="swatch ${c ? '' : 'none'} ${c === cardColor ? 'active' : ''}" data-c="${c}" ${c ? `style="background:${c}"` : ''} title="${c ? 'Цвет' : 'Без цвета'}" ${ro ? 'disabled' : ''}></button>`).join('');
+    for (const b of $('f-colors').querySelectorAll('.swatch')) {
+      b.addEventListener('click', () => { cardColor = b.dataset.c; renderCardColors(false); });
+    }
+  }
+  function resetDelete() { const b = $('card-delete'); b.classList.remove('armed'); b.textContent = 'Удалить'; }
+  $('card-form').addEventListener('submit', e => {
+    e.preventDefault();
+    if (!canWrite) return;
+    const title = $('f-title').value.trim();
+    if (!title) { $('card-err').textContent = 'Введите название.'; return; }
+    const fields = { title, body: $('f-body').value, assignee: $('f-assignee').value, color: cardColor };
+    const col = $('f-col').value;
+    if (editingCardId) {
+      const card = state.cards.find(c => c.id === editingCardId);
+      mutate(ops.updateCard(editingCardId, fields));
+      if (card && card.col !== col) mutate(ops.moveCard(editingCardId, col, Infinity));
+    } else {
+      mutate(ops.addCard({ id: uid(), ...fields, created: now(), updated: now(), author: me ? me.login : '' }, col, Infinity));
+    }
+    closeOverlays();
+  });
+  $('card-cancel').addEventListener('click', closeOverlays);
+  $('card-delete').addEventListener('click', () => {
+    const b = $('card-delete');
+    if (!b.classList.contains('armed')) { b.classList.add('armed'); b.textContent = 'Точно удалить?'; return; }
+    mutate(ops.deleteCard(editingCardId));
+    closeOverlays();
+    toast('Карточка удалена');
+  });
+
+  // ======================================================================
+  // People (collaborators)
+  // ======================================================================
+  async function loadPeople() {
+    people = [];
+    if (!canWrite) return;
+    try { people = (await gh('/collaborators?per_page=100')).map(p => ({ login: p.login, admin: !!(p.permissions && p.permissions.admin) })); }
+    catch (e) { /* list stays empty */ }
+  }
+  async function openPeople() {
+    $('people-err').textContent = '';
+    $('f-invite').value = '';
+    $('invite-box').hidden = !isAdmin;
+    openOverlay('people-overlay');
+    await renderPeople();
+  }
+  async function renderPeople() {
+    const body = $('people-body');
+    if (!me) { body.innerHTML = 'Войдите, чтобы увидеть участников. Приглашать участников может владелец доски.'; return; }
+    if (!canWrite) { body.innerHTML = 'У вашего аккаунта пока нет доступа к редактированию. Попросите владельца (<b>' + esc(OWNER) + '</b>) пригласить вас.'; return; }
+    body.textContent = 'Загрузка…';
+    await loadPeople();
+    let invites = [];
+    if (isAdmin) { try { invites = await gh('/invitations'); } catch (e) { /* ignore */ } }
+    body.innerHTML = `
+      <ul class="people">
+        ${people.map(p => `
+          <li><img src="${esc(avatar(p.login))}" alt=""><span class="who"><b>${esc(p.login)}</b></span>
+            <span class="role">${p.admin ? 'владелец' : 'редактор'}</span>
+            ${isAdmin && !p.admin ? `<button class="btn small danger" type="button" data-remove="${esc(p.login)}">Убрать</button>` : ''}
+          </li>`).join('')}
+        ${invites.map(i => `
+          <li><img src="${esc(avatar(i.invitee ? i.invitee.login : 'ghost'))}" alt=""><span class="who"><b>${esc(i.invitee ? i.invitee.login : '?')}</b></span>
+            <span class="role">приглашение отправлено</span>
+            <button class="btn small danger" type="button" data-cancel="${i.id}">Отменить</button>
+          </li>`).join('')}
+      </ul>
+      ${isAdmin ? '' : '<p>Приглашать и убирать участников может только владелец доски.</p>'}`;
+    for (const b of body.querySelectorAll('[data-remove]')) b.addEventListener('click', async () => {
+      if (!b.classList.contains('armed')) { b.classList.add('armed'); b.textContent = 'Точно?'; return; }
+      try { await gh(`/collaborators/${encodeURIComponent(b.dataset.remove)}`, { method: 'DELETE' }); toast('Участник убран'); renderPeople(); }
+      catch (e) { $('people-err').textContent = peopleError(e); }
+    });
+    for (const b of body.querySelectorAll('[data-cancel]')) b.addEventListener('click', async () => {
+      try { await gh(`/invitations/${b.dataset.cancel}`, { method: 'DELETE' }); toast('Приглашение отменено'); renderPeople(); }
+      catch (e) { $('people-err').textContent = peopleError(e); }
+    });
+  }
+  function peopleError(e) {
+    if (e.status === 404) return 'Такого логина на GitHub нет.';
+    if (e.status === 403) return 'Токену не хватает прав. Создайте токен с правом «repo» и войдите заново.';
+    if (e.status === 422) return 'GitHub не принял приглашение (возможно, этот человек уже участник).';
+    return 'Ошибка: ' + e.message;
+  }
+  $('people-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const login = $('f-invite').value.trim().replace(/^@/, '');
+    if (!login) return;
+    $('people-err').textContent = '';
+    $('invite-submit').disabled = true;
+    try {
+      await gh(`/collaborators/${encodeURIComponent(login)}`, { method: 'PUT', body: { permission: 'push' } });
+      $('f-invite').value = '';
+      toast(`Приглашение отправлено: ${login}`);
+      renderPeople();
+    } catch (err) {
+      $('people-err').textContent = peopleError(err);
+    } finally {
+      $('invite-submit').disabled = false;
+    }
+  });
+  $('people-close').addEventListener('click', closeOverlays);
+
+  // ======================================================================
+  // Drawing layer
+  // ======================================================================
+  // x is stored relative to the page's centre line (content is centred), y from the page top.
+  const ink = { on: false, tool: 'pen', color: INK_COLORS[0], active: null, erase: null, undo: [], cx: 0 };
+  function layoutInk() {
+    const svg = $('ink');
+    const w = document.documentElement.clientWidth;
+    const h = Math.max(document.body.offsetHeight, window.innerHeight);
+    svg.setAttribute('width', w);
+    svg.setAttribute('height', h);
+    svg.style.width = w + 'px';
+    svg.style.height = h + 'px';
+    ink.cx = Math.round(w / 2);
+    $('ink-g').setAttribute('transform', `translate(${ink.cx},0)`);
+  }
+  function strokePath(p) {
+    if (p.length < 4) return '';
+    let d = `M${p[0]} ${p[1]}`;
+    if (p.length === 4) return d + ` L${p[2]} ${p[3]}`;
+    for (let i = 2; i < p.length - 2; i += 2) {
+      const mx = (p[i] + p[i + 2]) / 2, my = (p[i + 1] + p[i + 3]) / 2;
+      d += ` Q${p[i]} ${p[i + 1]} ${mx} ${my}`;
+    }
+    return d + ` L${p[p.length - 2]} ${p[p.length - 1]}`;
+  }
+  function strokeEl(st) {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    el.setAttribute('d', strokePath(st.p));
+    el.setAttribute('fill', 'none');
+    el.setAttribute('stroke', INK_COLORS.includes(st.c) ? st.c : INK_COLORS[0]);
+    el.setAttribute('stroke-width', Math.min(Math.max(Number(st.w) || 3, 1), 40));
+    el.setAttribute('stroke-opacity', Math.min(Math.max(Number(st.o) || 1, 0.1), 1));
+    el.setAttribute('stroke-linecap', 'round');
+    el.setAttribute('stroke-linejoin', 'round');
+    return el;
+  }
+  function renderInk() {
+    layoutInk();
+    const g = $('ink-g');
+    g.innerHTML = '';
+    for (const st of state.strokes) g.appendChild(strokeEl(st));
+    if (ink.active) g.appendChild(ink.active.el);
+  }
+  function inkPoint(e) { return [Math.round(e.pageX - ink.cx), Math.round(e.pageY)]; }
+  function setDrawMode(on) {
+    if (on && !canWrite) { toast(me ? 'У вашего аккаунта нет прав на редактирование' : 'Войдите, чтобы рисовать', true); if (!me) openLogin(); return; }
+    ink.on = on;
+    document.body.classList.toggle('drawing', on);
+    document.body.classList.toggle('tool-eraser', on && ink.tool === 'eraser');
+    $('btn-draw').classList.toggle('on', on);
+    if (on && document.body.classList.contains('hide-ink')) toggleInkVisible();
+    $('eraser-ring').setAttribute('visibility', 'hidden');
+    layoutInk();
+  }
+  function renderInkPanel() {
+    for (const b of document.querySelectorAll('.draw-panel .tool[data-tool]')) b.classList.toggle('active', b.dataset.tool === ink.tool);
+    $('ink-colors').innerHTML = INK_COLORS.map(c => `<button type="button" class="swatch ${c === ink.color ? 'active' : ''}" data-c="${c}" style="background:${c}" title="Цвет"></button>`).join('');
+    for (const b of $('ink-colors').querySelectorAll('.swatch')) b.addEventListener('click', () => {
+      ink.color = b.dataset.c;
+      if (ink.tool === 'eraser') ink.tool = 'pen';
+      renderInkPanel();
+      document.body.classList.remove('tool-eraser');
+    });
+  }
+  for (const b of document.querySelectorAll('.draw-panel .tool[data-tool]')) b.addEventListener('click', () => {
+    ink.tool = b.dataset.tool;
+    document.body.classList.toggle('tool-eraser', ink.tool === 'eraser');
+    renderInkPanel();
+  });
+
+  const svgEl = $('ink');
+  svgEl.addEventListener('pointerdown', e => {
+    if (!ink.on || e.button > 0) return;
+    e.preventDefault();
+    svgEl.setPointerCapture(e.pointerId);
+    const [x, y] = inkPoint(e);
+    if (ink.tool === 'eraser') {
+      ink.active = { erasing: true };
+      ink.erase = { removeIds: new Set(), added: new Map(), originals: new Map() };
+      eraseAt(x, y);
+      return;
+    }
+    const t = ink.tool === 'marker' ? MARKER : PEN;
+    const st = { id: uid(), c: ink.color, w: t.w, o: t.o, p: [x, y, x + 0.5, y + 0.5] };
+    ink.active = { st, el: strokeEl(st) };
+    $('ink-g').appendChild(ink.active.el);
+  });
+  // All pointer positions since the last event (fast strokes stay smooth); never empty.
+  function moves(e) {
+    const list = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+    return list.length ? list : [e];
+  }
+  svgEl.addEventListener('pointermove', e => {
+    if (!ink.on) return;
+    const [x, y] = inkPoint(e);
+    const ring = $('eraser-ring');
+    if (ink.tool === 'eraser') {
+      ring.setAttribute('cx', x + ink.cx);
+      ring.setAttribute('cy', y);
+      ring.setAttribute('visibility', 'visible');
+    }
+    if (!ink.active) return;
+    if (ink.active.erasing) {
+      // Interpolate so fast movements still erase everything they pass over.
+      for (const ev of moves(e)) { const [ex, ey] = inkPoint(ev); eraseAt(ex, ey); }
+      return;
+    }
+    const p = ink.active.st.p;
+    for (const ev of moves(e)) {
+      const [px, py] = inkPoint(ev);
+      const lx = p[p.length - 2], ly = p[p.length - 1];
+      if (Math.hypot(px - lx, py - ly) >= 3) p.push(px, py);
+    }
+    ink.active.el.setAttribute('d', strokePath(p));
+  });
+  svgEl.addEventListener('pointerleave', () => $('eraser-ring').setAttribute('visibility', 'hidden'));
+  const endStroke = () => {
+    if (!ink.active) return;
+    const a = ink.active;
+    ink.active = null;
+    if (a.erasing) {
+      const er = ink.erase;
+      ink.erase = null;
+      if (!er.removeIds.size && !er.added.size) return;
+      const op = ops.strokes([...er.removeIds], [...er.added.values()], [...er.originals.values()], 'стёрта часть рисунка');
+      ink.undo.push(op);
+      pending.push(op);          // already applied to the page while erasing
+      scheduleFlush(1500);
+      renderInk();
+      return;
+    }
+    const st = a.st;
+    const op = ops.strokes([], [st], [], 'рисунок');
+    ink.undo.push(op);
+    mutate(op, 1500);
+  };
+  svgEl.addEventListener('pointerup', endStroke);
+  svgEl.addEventListener('pointercancel', endStroke);
+
+  function distToSeg(px, py, ax, ay, bx, by) {
+    const dx = bx - ax, dy = by - ay;
+    const len = dx * dx + dy * dy;
+    let t = len ? ((px - ax) * dx + (py - ay) * dy) / len : 0;
+    t = Math.max(0, Math.min(1, t));
+    return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+  }
+  // Cut the strokes under the eraser: points inside the circle go, the rest splits into pieces.
+  function eraseAt(x, y) {
+    const er = ink.erase;
+    const next = [];
+    let changed = false;
+    for (const st of state.strokes) {
+      const p = st.p;
+      const r = ERASER_R + (st.w || 3) / 2;
+      let hit = false;
+      for (let i = 0; i < p.length - 2 && !hit; i += 2) if (distToSeg(x, y, p[i], p[i + 1], p[i + 2], p[i + 3]) < r) hit = true;
+      if (p.length === 2 && Math.hypot(x - p[0], y - p[1]) < r) hit = true;
+      if (!hit) { next.push(st); continue; }
+      changed = true;
+      const pieces = [];
+      let cur = [];
+      for (let i = 0; i < p.length; i += 2) {
+        const inside = Math.hypot(x - p[i], y - p[i + 1]) < r;
+        const cutBefore = i > 0 && distToSeg(x, y, p[i - 2], p[i - 1], p[i], p[i + 1]) < r;
+        if (inside || cutBefore) { if (cur.length >= 4) pieces.push(cur); cur = []; }
+        if (!inside) cur.push(p[i], p[i + 1]);
+      }
+      if (cur.length >= 4) pieces.push(cur);
+      // bookkeeping for the op (and for undo)
+      if (er.added.has(st.id)) er.added.delete(st.id);
+      else { er.removeIds.add(st.id); er.originals.set(st.id, clone(st)); }
+      for (const pc of pieces) {
+        const piece = { id: uid(), c: st.c, w: st.w, o: st.o, p: pc };
+        er.added.set(piece.id, piece);
+        next.push(piece);
+      }
+    }
+    if (changed) {
+      state.strokes = next;
+      const g = $('ink-g');
+      g.innerHTML = '';
+      for (const st of state.strokes) g.appendChild(strokeEl(st));
+    }
+  }
+  $('ink-undo').addEventListener('click', () => {
+    const op = ink.undo.pop();
+    if (!op) { toast('Нечего отменять'); return; }
+    mutate(ops.strokes(op.add.map(s => s.id), op.originals, [], 'отмена рисунка'), 1500);
+  });
+  $('ink-clear').addEventListener('click', () => {
+    const b = $('ink-clear');
+    if (!state.strokes.length) { toast('Рисунков нет'); return; }
+    if (!b.classList.contains('armed')) {
+      b.classList.add('armed');
+      b.textContent = '⚠ Точно стереть всё?';
+      setTimeout(() => { b.classList.remove('armed'); b.textContent = '🗑 Стереть всё'; }, 3000);
+      return;
+    }
+    b.classList.remove('armed');
+    b.textContent = '🗑 Стереть всё';
+    const all = clone(state.strokes);
+    const op = ops.strokes(all.map(s => s.id), [], all, 'стёрты все рисунки');
+    ink.undo.push(op);
+    mutate(op, 300);
+  });
+  $('ink-done').addEventListener('click', () => setDrawMode(false));
+  $('btn-draw').addEventListener('click', () => setDrawMode(!ink.on));
+  function toggleInkVisible() {
+    const hidden = document.body.classList.toggle('hide-ink');
+    $('btn-ink-visible').textContent = hidden ? '👁 Показать рисунки' : '👁 Скрыть рисунки';
+    if (hidden && ink.on) setDrawMode(false);
+  }
+  $('btn-ink-visible').addEventListener('click', toggleInkVisible);
+  new ResizeObserver(() => layoutInk()).observe(document.body);
+  window.addEventListener('resize', () => { if (state) renderInk(); });
+
+  // ======================================================================
+  // Auth
+  // ======================================================================
+  function renderAuth() {
+    const box = $('auth-box');
+    if (!token || !me) {
+      box.innerHTML = '<button class="btn" id="btn-login" type="button">🔑 Войти для редактирования</button>';
+      $('btn-login').addEventListener('click', openLogin);
+      return;
+    }
+    box.innerHTML = `
+      <span class="user-chip">
+        <img src="${esc(me.avatar_url)}" alt=""><b>${esc(me.login)}</b>
+        <span class="badge ${canWrite ? 'ok' : 'ro'}">${isAdmin ? 'владелец' : canWrite ? 'редактор' : 'только просмотр'}</span>
+        <button class="btn small" id="btn-logout" type="button">Выйти</button>
+      </span>`;
+    $('btn-logout').addEventListener('click', logout);
+  }
+  function openLogin() {
+    $('login-err').textContent = '';
+    $('f-token').value = '';
+    openOverlay('login-overlay');
+    setTimeout(() => $('f-token').focus(), 30);
+  }
+  async function checkAccess() {
+    me = await gh('https://api.github.com/user');
+    const repo = await gh('');
+    canWrite = !!(repo.permissions && repo.permissions.push);
+    isAdmin = !!(repo.permissions && repo.permissions.admin);
+    await loadPeople();
+  }
+  $('login-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const t = $('f-token').value.trim();
+    if (!t) return;
+    $('login-submit').disabled = true;
+    $('login-err').textContent = '';
+    const prev = token;
+    token = t;
+    try {
+      await checkAccess();
+      localStorage.removeItem(TOKEN_KEY);
+      sessionStorage.removeItem(TOKEN_KEY);
+      ($('f-remember').checked ? localStorage : sessionStorage).setItem(TOKEN_KEY, t);
+      closeOverlays();
+      renderAll();
+      toast(canWrite ? `Вы вошли как ${me.login}` : `Вы вошли как ${me.login}, но у аккаунта нет прав на редактирование`, !canWrite);
+    } catch (err) {
+      token = prev;
+      me = null; canWrite = false; isAdmin = false;
+      $('login-err').textContent = err.status === 401 ? 'Токен не подошёл. Проверьте, что скопировали его целиком.' : 'Не удалось проверить токен: ' + err.message;
+    } finally {
+      $('login-submit').disabled = false;
+    }
+  });
+  $('login-cancel').addEventListener('click', closeOverlays);
+  function logout() {
+    if (pending.length || saving) { toast('Подождите, изменения ещё сохраняются', true); return; }
+    localStorage.removeItem(TOKEN_KEY);
+    sessionStorage.removeItem(TOKEN_KEY);
+    token = ''; me = null; canWrite = false; isAdmin = false; people = [];
+    setDrawMode(false);
+    renderAll();
+    toast('Вы вышли');
+  }
+
+  // ======================================================================
+  // Overlays, wiring, start
+  // ======================================================================
+  function openOverlay(id) { closeOverlays(); $(id).classList.add('open'); }
+  function closeOverlays() { for (const o of document.querySelectorAll('.overlay.open')) o.classList.remove('open'); }
+  for (const o of document.querySelectorAll('.overlay')) o.addEventListener('mousedown', e => { if (e.target === o) closeOverlays(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { if (document.querySelector('.overlay.open')) closeOverlays(); else if (ink.on) setDrawMode(false); }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && ink.on) { e.preventDefault(); $('ink-undo').click(); }
+  });
+  $('token-link').href = 'https://github.com/settings/tokens/new?scopes=public_repo&description=Arena%20Podcast%20board';
+  $('btn-add-card').addEventListener('click', () => {
+    if (canWrite) openCard(null, state.columns[0].id);
+    else if (!me) openLogin();
+    else toast('У вашего аккаунта нет прав на редактирование', true);
+  });
+  $('btn-edit-summary').addEventListener('click', editSummary);
+  $('btn-people').addEventListener('click', openPeople);
+
+  function renderAll() {
+    if (!state) return;
+    renderAuth();
+    renderSummary();
+    renderBoard();
+    renderInk();
+    setSync();
+  }
+
+  (async () => {
+    renderInkPanel();
+    if (token) {
+      try { await checkAccess(); }
+      catch (e) { token = ''; me = null; canWrite = false; isAdmin = false; localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY); }
+    }
+    renderAuth();
+    try {
+      remote = await fetchRemote();
+      state = clone(remote.data);
+      renderAll();
+    } catch (e) {
+      $('summary').textContent = 'Не удалось загрузить доску.';
+      $('board-note').textContent = e.status === 403
+        ? 'GitHub временно ограничил число запросов без входа. Подождите несколько минут или войдите.'
+        : 'Не удалось загрузить доску: ' + e.message;
+    }
+    // Editors see others' changes within ~15 s; anonymous viewers poll less (GitHub allows 60 requests/hour without login).
+    const loop = () => setTimeout(async () => { await poll(); loop(); }, canWrite ? 15000 : 90000);
+    loop();
+  })();
 </script>
 </body>
 </html>
