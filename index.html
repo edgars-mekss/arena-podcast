@@ -32,18 +32,25 @@
   .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
   button { font: inherit; }
 
-  /* ---------- Header: full-width studio photo banner ---------- */
-  header.hero {
-    position: relative; overflow: hidden; border-bottom: 1px solid var(--line);
-    height: clamp(200px, 24vw, 340px);
-    background: #0e1013;
+  /* ---------- Banner: the studio photo runs from the top of the page down behind the board ---------- */
+  /* Same width-fit crop as a header, but the photo continues below it and dissolves into the page. */
+  .page-photo {
+    position: absolute; z-index: 0; left: 0; right: 0; top: -6vw;
+    aspect-ratio: 784 / 350;
+    background: url("assets/header.jpg") 50% 0 / cover no-repeat;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 52%, rgba(0,0,0,0.45) 76%, transparent 100%);
+            mask-image: linear-gradient(180deg, #000 0%, #000 52%, rgba(0,0,0,0.45) 76%, transparent 100%);
+    pointer-events: none;
   }
-  .hero-photo { position: absolute; inset: 0; background: url("assets/header.jpg") 50% 28% / cover no-repeat; }
-  .hero-shade {
-    position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(180deg, rgba(14,16,19,0) 55%, rgba(14,16,19,0.75) 100%);
+  .page-photo::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      linear-gradient(90deg, rgba(14,16,19,0.55) 0%, rgba(14,16,19,0) 22%, rgba(14,16,19,0) 78%, rgba(14,16,19,0.55) 100%),
+      linear-gradient(180deg, rgba(14,16,19,0) 34%, rgba(14,16,19,0.62) 62%, var(--bg) 100%);
   }
-  .hero-inner { position: relative; z-index: 1; height: 100%; display: flex; align-items: flex-end; padding-bottom: 22px; }
+  header.hero { position: relative; z-index: 1; height: clamp(200px, 24vw, 340px); }
+  main, footer { position: relative; z-index: 1; }
+  .hero-inner { position: relative; height: 100%; display: flex; align-items: flex-end; padding-bottom: 22px; }
   .tag {
     display: inline-block; padding: 5px 12px;
     border: 1px solid var(--accent); border-radius: 4px; color: var(--accent);
@@ -59,7 +66,7 @@
   .toolbar .spacer { flex: 1; }
   .btn {
     display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px;
-    border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--text);
+    border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; background: rgba(22,26,31,0.82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--text);
     font: 500 14px/1 Inter, sans-serif; text-decoration: none; cursor: pointer; white-space: nowrap;
   }
   .btn:hover { border-color: var(--accent); }
@@ -83,10 +90,10 @@
 
   /* ---------- Sections ---------- */
   section { padding: 34px 0 8px; }
-  h2 { margin: 0; font: 700 26px/1.2 Oswald, sans-serif; letter-spacing: 0.03em; text-transform: uppercase; }
+  h2 { margin: 0; font: 700 26px/1.2 Oswald, sans-serif; letter-spacing: 0.03em; text-transform: uppercase; text-shadow: 0 2px 12px rgba(0,0,0,0.6); }
   h2::before { content: ""; display: inline-block; width: 10px; height: 22px; margin-right: 12px; background: var(--accent); vertical-align: -3px; }
   .sec-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
-  .summary { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 24px 28px; }
+  .summary { background: rgba(22,26,31,0.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 24px 28px; }
   .summary h1 { font: 700 24px/1.25 Oswald, sans-serif; margin: 0 0 4px; }
   .summary h2 { font-size: 20px; margin: 24px 0 8px; }
   .summary h2::before { height: 16px; width: 6px; }
@@ -108,7 +115,8 @@
   .board { display: grid; gap: 16px; overflow-x: auto; padding-bottom: 8px; align-items: start; }
   .col {
     display: flex; flex-direction: column;
-    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    background: rgba(22,26,31,0.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.08); border-radius: 12px;
     padding: 14px; min-height: 260px;
   }
   .col.drop { border-color: var(--accent); background: #1a1d22; }
@@ -222,6 +230,9 @@
 
   footer { padding: 40px 0 120px; color: var(--muted); font-size: 13px; }
 
+  @media (max-width: 700px) {
+    .page-photo { top: 0; aspect-ratio: auto; height: 380px; background-position: 50% 20%; }
+  }
   @media (max-width: 860px) {
     .help { grid-template-columns: 1fr; }
     .row2 { grid-template-columns: 1fr; }
@@ -230,9 +241,8 @@
 </head>
 <body>
 
+<div class="page-photo" role="img" aria-label="Микрофон в студии подкаста"></div>
 <header class="hero">
-  <div class="hero-photo" role="img" aria-label="Микрофон в студии подкаста"></div>
-  <div class="hero-shade"></div>
   <div class="wrap hero-inner">
     <h1 class="sr-only">Arena Podcast — доска проекта</h1>
     <span class="tag"><span class="live-dot"></span>Доска проекта</span>
