@@ -1,0 +1,12 @@
+name = "arena-podcast-auth"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGIN = "https://edgars-mekss.github.io"
+# Public ID of the GitHub OAuth app (not a secret). Filled in after the app is registered.
+GITHUB_CLIENT_ID = ""
+
+# GITHUB_CLIENT_SECRET is a secret: set it with `npx wrangler secret put GITHUB_CLIENT_SECRET`,
+# never in this file.

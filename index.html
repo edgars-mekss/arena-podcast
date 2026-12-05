@@ -310,7 +310,7 @@
     <div class="help">
       <div>
         <b>Вход</b>
-        <p>Смотреть доску может любой. Чтобы менять её, нажмите «Войти для редактирования» и вставьте свой токен GitHub (инструкция в окне входа). Вход нужен один раз на каждом устройстве.</p>
+        <p>Смотреть доску может любой. Чтобы редактировать, нажмите «Войти через GitHub». Новому участнику владелец отправляет приглашение в «Участники», а участник после входа принимает его кнопкой «Принять приглашение».</p>
       </div>
       <div>
         <b>Карточки и колонки</b>
@@ -406,32 +406,6 @@
   </form>
 </div>
 
-<!-- Login -->
-<div class="overlay" id="login-overlay" role="dialog" aria-modal="true" aria-labelledby="login-h">
-  <form class="modal" id="login-form" autocomplete="off">
-    <h3 id="login-h">Вход для редактирования</h3>
-    <div class="hint">
-      Страница сохраняет изменения в репозиторий GitHub, поэтому нужен ваш личный токен GitHub:
-      <ol>
-        <li>Откройте <a id="token-link" href="#" target="_blank" rel="noopener">создание токена на GitHub</a> (войдите в свой аккаунт).</li>
-        <li>Право <b>public_repo</b> уже будет отмечено. Выберите срок действия (например, 90 дней) и нажмите «Generate token».</li>
-        <li>Скопируйте токен (начинается с <code>ghp_</code>) и вставьте ниже.</li>
-      </ol>
-      Токен хранится только в этом браузере и отправляется только на api.github.com. Редактировать можно, если владелец добавил ваш аккаунт в участники.
-    </div>
-    <div class="field" style="margin-top:14px">
-      <label for="f-token">Токен GitHub</label>
-      <input type="password" id="f-token" spellcheck="false">
-    </div>
-    <label class="check"><input type="checkbox" id="f-remember" checked> Запомнить на этом устройстве</label>
-    <div class="err" id="login-err"></div>
-    <div class="modal-actions">
-      <button class="btn primary" type="submit" id="login-submit">Войти</button>
-      <button class="btn" type="button" id="login-cancel">Отмена</button>
-    </div>
-  </form>
-</div>
-
 <div class="toast" id="toast"></div>
 
 <script>
@@ -444,6 +418,12 @@
   const FILE = 'board.json';
   const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
   const TOKEN_KEY = 'arenaPodcastBoard.token';
+  // "Войти через GitHub": the GitHub OAuth app and the worker that swaps GitHub's one-time code for a token.
+  const AUTH = {
+    clientId: '',      // Client ID of the GitHub OAuth app (public, not a secret)
+    exchangeUrl: '',   // https://arena-podcast-auth.<subdomain>.workers.dev/exchange
+    scope: 'public_repo repo:invite',
+  };
   const INK_COLORS = ['#f2a516', '#e5484d', '#4caf7a', '#3b82f6', '#e8eaed'];
   const CARD_COLORS = ['', '#f2a516', '#e5484d', '#4caf7a', '#3b82f6', '#a855f7'];
   const PEN = { w: 3, o: 1 }, MARKER = { w: 16, o: 0.35 }, ERASER_R = 14;
@@ -453,7 +433,7 @@
   // ======================================================================
   const $ = id => document.getElementById(id);
   let token = localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY) || '';
-  let me = null, canWrite = false, isAdmin = false, people = [];
+  let me = null, canWrite = false, isAdmin = false, people = [], invite = null;
   let remote = null;          // { data, sha } — last version confirmed by GitHub
   let state = null;           // what the page shows: remote + pending ops
   let pending = [];           // ops not yet saved
@@ -962,8 +942,13 @@
   }
   async function renderPeople() {
     const body = $('people-body');
-    if (!me) { body.innerHTML = 'Войдите, чтобы увидеть участников. Приглашать участников может владелец доски.'; return; }
-    if (!canWrite) { body.innerHTML = 'У вашего аккаунта пока нет доступа к редактированию. Попросите владельца (<b>' + esc(OWNER) + '</b>) пригласить вас.'; return; }
+    if (!me) { body.innerHTML = 'Нажмите «Войти через GitHub», чтобы увидеть участников. Приглашать участников может владелец доски.'; return; }
+    if (!canWrite) {
+      body.innerHTML = invite
+        ? 'Вас пригласили в участники. Нажмите «Принять приглашение» вверху страницы.'
+        : 'У вашего аккаунта пока нет доступа к редактированию. Попросите владельца (<b>' + esc(OWNER) + '</b>) пригласить вас по логину <b>' + esc(me.login) + '</b>.';
+      return;
+    }
     body.textContent = 'Загрузка…';
     await loadPeople();
     let invites = [];
@@ -1063,7 +1048,7 @@
   }
   function inkPoint(e) { return [Math.round(e.pageX - ink.cx), Math.round(e.pageY)]; }
   function setDrawMode(on) {
-    if (on && !canWrite) { toast(me ? 'У вашего аккаунта нет прав на редактирование' : 'Войдите, чтобы рисовать', true); if (!me) openLogin(); return; }
+    if (on && !canWrite) { toast(me ? 'У вашего аккаунта нет прав на редактирование' : 'Войдите, чтобы рисовать', true); if (!me) login(); return; }
     ink.on = on;
     document.body.classList.toggle('drawing', on);
     document.body.classList.toggle('tool-eraser', on && ink.tool === 'eraser');
@@ -1237,64 +1222,92 @@
   // ======================================================================
   // Auth
   // ======================================================================
+  const GH_ICON = '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
   function renderAuth() {
     const box = $('auth-box');
     if (!token || !me) {
-      box.innerHTML = '<button class="btn" id="btn-login" type="button">🔑 Войти для редактирования</button>';
-      $('btn-login').addEventListener('click', openLogin);
+      box.innerHTML = `<button class="btn" id="btn-login" type="button">${GH_ICON} Войти через GitHub</button>`;
+      $('btn-login').addEventListener('click', login);
       return;
     }
     box.innerHTML = `
       <span class="user-chip">
+        ${invite ? '<button class="btn primary small" id="btn-accept" type="button">✅ Принять приглашение</button>' : ''}
         <img src="${esc(me.avatar_url)}" alt=""><b>${esc(me.login)}</b>
         <span class="badge ${canWrite ? 'ok' : 'ro'}">${isAdmin ? 'владелец' : canWrite ? 'редактор' : 'только просмотр'}</span>
         <button class="btn small" id="btn-logout" type="button">Выйти</button>
       </span>`;
     $('btn-logout').addEventListener('click', logout);
+    if (invite) $('btn-accept').addEventListener('click', acceptInvite);
   }
-  function openLogin() {
-    $('login-err').textContent = '';
-    $('f-token').value = '';
-    openOverlay('login-overlay');
-    setTimeout(() => $('f-token').focus(), 30);
+  const authReady = () => !!(AUTH.clientId && AUTH.exchangeUrl);
+  // Step 1: send the visitor to GitHub to confirm the login.
+  function login() {
+    if (!authReady()) { toast('Вход ещё настраивается владельцем доски', true); return; }
+    const st = uid() + uid();
+    sessionStorage.setItem('arenaPodcastBoard.oauthState', st);
+    location.href = 'https://github.com/login/oauth/authorize?' + new URLSearchParams({
+      client_id: AUTH.clientId,
+      redirect_uri: location.origin + location.pathname,
+      scope: AUTH.scope,
+      state: st,
+      allow_signup: 'true',
+    });
+  }
+  // Step 2: GitHub sends the visitor back with ?code=…; the worker turns it into a token.
+  async function finishLogin() {
+    const q = new URLSearchParams(location.search);
+    const code = q.get('code'), st = q.get('state'), err = q.get('error');
+    if (!code && !err) return;
+    history.replaceState(null, '', location.pathname + location.hash);
+    const expected = sessionStorage.getItem('arenaPodcastBoard.oauthState');
+    sessionStorage.removeItem('arenaPodcastBoard.oauthState');
+    if (err) { toast('Вход отменён', true); return; }
+    if (!st || st !== expected || !authReady()) { toast('Не удалось войти, попробуйте ещё раз', true); return; }
+    try {
+      const res = await fetch(AUTH.exchangeUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.access_token) throw new Error(data.error || `ошибка ${res.status}`);
+      token = data.access_token;
+      localStorage.setItem(TOKEN_KEY, token);
+      sessionStorage.removeItem(TOKEN_KEY);
+    } catch (e) {
+      toast('Не удалось войти: ' + e.message, true);
+    }
   }
   async function checkAccess() {
     me = await gh('https://api.github.com/user');
     const repo = await gh('');
     canWrite = !!(repo.permissions && repo.permissions.push);
     isAdmin = !!(repo.permissions && repo.permissions.admin);
+    invite = null;
+    if (!canWrite) {
+      try {
+        const list = await gh('https://api.github.com/user/repository_invitations');
+        invite = list.find(i => i.repository && i.repository.full_name.toLowerCase() === `${OWNER}/${REPO}`.toLowerCase()) || null;
+      } catch (e) { /* no invitation access */ }
+    }
     await loadPeople();
   }
-  $('login-form').addEventListener('submit', async e => {
-    e.preventDefault();
-    const t = $('f-token').value.trim();
-    if (!t) return;
-    $('login-submit').disabled = true;
-    $('login-err').textContent = '';
-    const prev = token;
-    token = t;
+  async function acceptInvite() {
     try {
+      await gh(`https://api.github.com/user/repository_invitations/${invite.id}`, { method: 'PATCH' });
       await checkAccess();
-      localStorage.removeItem(TOKEN_KEY);
-      sessionStorage.removeItem(TOKEN_KEY);
-      ($('f-remember').checked ? localStorage : sessionStorage).setItem(TOKEN_KEY, t);
-      closeOverlays();
       renderAll();
-      toast(canWrite ? `Вы вошли как ${me.login}` : `Вы вошли как ${me.login}, но у аккаунта нет прав на редактирование`, !canWrite);
-    } catch (err) {
-      token = prev;
-      me = null; canWrite = false; isAdmin = false;
-      $('login-err').textContent = err.status === 401 ? 'Токен не подошёл. Проверьте, что скопировали его целиком.' : 'Не удалось проверить токен: ' + err.message;
-    } finally {
-      $('login-submit').disabled = false;
+      toast(canWrite ? 'Приглашение принято — теперь вы можете редактировать доску' : 'Приглашение принято. Обновите страницу через минуту.');
+    } catch (e) {
+      toast('Не удалось принять приглашение: ' + e.message, true);
     }
-  });
-  $('login-cancel').addEventListener('click', closeOverlays);
+  }
   function logout() {
     if (pending.length || saving) { toast('Подождите, изменения ещё сохраняются', true); return; }
     localStorage.removeItem(TOKEN_KEY);
     sessionStorage.removeItem(TOKEN_KEY);
-    token = ''; me = null; canWrite = false; isAdmin = false; people = [];
+    token = ''; me = null; canWrite = false; isAdmin = false; people = []; invite = null;
     setDrawMode(false);
     renderAll();
     toast('Вы вышли');
@@ -1310,10 +1323,9 @@
     if (e.key === 'Escape') { if (document.querySelector('.overlay.open')) closeOverlays(); else if (ink.on) setDrawMode(false); }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && ink.on) { e.preventDefault(); $('ink-undo').click(); }
   });
-  $('token-link').href = 'https://github.com/settings/tokens/new?scopes=public_repo&description=Arena%20Podcast%20board';
   $('btn-add-card').addEventListener('click', () => {
     if (canWrite) openCard(null, state.columns[0].id);
-    else if (!me) openLogin();
+    else if (!me) login();
     else toast('У вашего аккаунта нет прав на редактирование', true);
   });
   $('btn-edit-summary').addEventListener('click', editSummary);
@@ -1330,6 +1342,7 @@
 
   (async () => {
     renderInkPanel();
+    await finishLogin();
     if (token) {
       try { await checkAccess(); }
       catch (e) { token = ''; me = null; canWrite = false; isAdmin = false; localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY); }
